@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajouter un Concours</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow p-4">
+        <h3 class="text-center mb-4">Créer un Nouveau Concours</h3>
+
+        <form th:action="@{/admin/concours/save}" th:object="${concours}" method="post">
+          <div class="mb-3">
+            <label class="form-label">Titre du Concours :</label>
+            <input type="text" th:field="*{titre}" class="form-control" required placeholder="Ex: Concours d'Entrée MIAGE">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Date du Concours :</label>
+            <input type="date" th:field="*{dateConcours}" class="form-control" required>
+          </div>
+          <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-success">Enregistrer</button>
+            <a href="/admin/dashboard" class="btn class btn-secondary">Annuler</a>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
